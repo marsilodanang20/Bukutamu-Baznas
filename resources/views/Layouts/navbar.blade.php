@@ -42,21 +42,41 @@
 
         <!-- Nav Item - User Information -->
         <li class="nav-item dropdown no-arrow">
-            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown"
-                aria-haspopup="true" aria-expanded="false">
-                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->name }}</span>
-                <img class="{{ url('/admin/img-profile rounded-circle" src="img/undraw_profile.svg') }}">
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown"
+                role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+                <!-- User Name -->
+                <span class="mr-2 d-none d-lg-inline text-gray-600 small font-weight-semibold">
+                    {{ Auth::user()->name }}
+                </span>
+
+                <!-- User Avatar -->
+                <img 
+                    class="img-profile rounded-circle"
+                    src="{{ asset('admin/img/undraw_profile.svg') }}"
+                    alt="User Profile"
+                    style="width: 32px; height: 32px; object-fit: cover;"
+                >
             </a>
 
             <!-- Dropdown - User Information -->
-            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                aria-labelledby="userDropdown">
+
+                <!-- User Info -->
+                <div class="dropdown-item-text text-center">
+                    <strong>{{ Auth::user()->name }}</strong><br>
+                    <small class="text-muted">Administrator</small>
+                </div>
+
                 <div class="dropdown-divider"></div>
+
+                <!-- Logout -->
                 <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                     Logout
                 </a>
             </div>
         </li>
-
     </ul>
 </nav>
